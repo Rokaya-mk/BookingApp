@@ -4,22 +4,19 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class business_membership extends Model
+class service extends Model
 {
-    protected $table = 'business_memberships';
     protected $fillable = [
         'business_id',
-        'user_id',
-        'role',
+        'name',
+        'description',
+        'price',
+        'duration',
+        'status',
     ];
 
     public function business()
     {
         return $this->belongsTo(Business::class);
-    }
-
-    public function user()
-    {
-        return $this->belongsTo(User::class);
     }
 }

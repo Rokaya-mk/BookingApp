@@ -17,5 +17,9 @@ class Business extends Model
     {
         return $this->belongsToMany(User::class, 'business_memberships')->withPivot('role')->withTimestamps();
     }
+    public function services()
+    {
+        return $this->hasMany(Service::class);
+    }
 
 }
